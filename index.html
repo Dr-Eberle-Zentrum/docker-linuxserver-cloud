@@ -446,27 +446,30 @@ FIXME: place any data you want learners to use in `episodes/data` and then use
 gestellt</p>
 </section><section><h2 class="section-heading" id="software-setup">Software Setup<a class="anchor" aria-label="anchor" href="#software-setup"></a></h2>
 <hr class="half-width"><div class="section level3">
-<h3 id="systemsetup">Systemsetup<a class="anchor" aria-label="anchor" href="#systemsetup"></a></h3>
-<ul><li>
-<p><strong>Zugriff über Proxmox Webconsole</strong>:</p>
+<h3 id="verbindung-mit-dem-server-herstellen">Verbindung mit dem Server herstellen<a class="anchor" aria-label="anchor" href="#verbindung-mit-dem-server-herstellen"></a></h3>
+<div class="section level4">
+<h4 id="zugriff-über-proxmox-webconsole">Zugriff über Proxmox Webconsole:<a class="anchor" aria-label="anchor" href="#zugriff-%C3%BCber-proxmox-webconsole"></a></h4>
 <ul><li><p>Zugang Uni-VPN (EduVPN): ✅</p></li>
 <li><p>URL: <a href="https://pool.dh-center.uni-tuebingen.de:8006/" class="external-link">Proxmox Web
 Console</a></p></li>
 <li><p>Realm: UniTuebingen-bwIDM</p></li>
 <li><p>“Or sign in with bwIDM” auswählen</p></li>
-</ul></li>
 </ul><figure><img src="fig/Setup_Proxmox_Login_01.png" alt="Screenshot showing the login window with bwIDM option highlighted." class="figure mx-auto d-block"><div class="figcaption">bwIDM auswählen</div>
-</figure><ul><li>Universität Tübingen auswählen</li>
-</ul><figure><img src="fig/Setup_Proxmox_Login_02.png" alt="Screenshot showing the bwIDM-Interface with University Tübingen selected as &quot;Heimatorganisation&quot;." class="figure mx-auto d-block"><div class="figcaption">Universität Tübingen als Heimatorganisation
-auswäheln</div>
+</figure><div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">SH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode sh" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">-</span> Universität Tübingen auswählen</span></code></pre>
+</div>
+<figure><img src="fig/Setup_Proxmox_Login_02.png" alt="Screenshot showing the bwIDM-Interface with University Tübingen selected as &quot;Heimatorganisation&quot;." class="figure mx-auto d-block"><div class="figcaption">Universität Tübingen als Heimatorganisation
+auswählen</div>
 </figure><ul><li><p>Login mit zentralem Uni-Tübingen-Account</p></li>
 <li><p>Ggf. Freischaltung abwarten</p></li>
 <li><p>Wählen Sie in der linken Seitenleiste Ihren virtuellen Server
 aus</p></li>
 <li><p>Wählen Sie den Reiter “console” im vertikalen Menü</p></li>
-<li>
-<p><strong>Nach der Installation des Betriebssystems</strong>:
-Zugriff per SSH:</p>
+</ul></div>
+<div class="section level4">
+<h4 id="nach-der-installation-des-betriebssystems-zugriff-per-ssh">Nach der Installation des Betriebssystems: Zugriff per SSH:<a class="anchor" aria-label="anchor" href="#nach-der-installation-des-betriebssystems-zugriff-per-ssh"></a></h4>
 <ul><li>
 <p>Standardweg:</p>
 <ul><li>
@@ -494,11 +497,11 @@ geladen: ✅</p></li>
 Dabei “username” durch den Usernamen am Server und “vorname” durch den
 eigenen Vornamen ersetzen.</p></li>
 </ul></li>
-</ul></li>
 </ul><!--
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  --></div>
+</div>
 </section></section></main><nav class="bottom-pagination mx-md-4" aria-label="Next Chapter"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link float-end" href="01_vorbesprechung.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
