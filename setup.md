@@ -57,21 +57,31 @@ Benötige Daten werden über das ILIAS-Portal zur Verfügung gestellt
 
 - **Nach der Installation des Betriebssystems**: Zugriff per SSH:
 
-  - Wireguard-VPN für Zugang zum Computerpool-Netzwerk:
+  - Standardweg:
+
+    - Wireguard-VPN für Zugang zum Computerpool-Netzwerk:
+    
+      - [Wireguardclient](https://www.wireguard.com/install/) installiert: ✅
+      
+      - Konfigurationsdatei per Mail erhalten und im Wireguard-Client geladen: ✅
+      
+    - VPN testen:
+    
+      - `ping 10.10.10.1`  
+      
+      - `ping <IP-Adresse-eigener-Server>`
+      
+    - SSH-Verbindungen aufbauen:
+    
+      - `ssh user@IP-Adresse`
+      
+  - Workaround WS 2026/27:
   
-    - [Wireguardclient](https://www.wireguard.com/install/) installiert: ✅
+    - kein Wireguard VPN nötig, nur eduVPN
     
-    - Konfigurationsdatei per Mail erhalten und im Wireguard-Client geladen: ✅
+    - dann folgenden SSH-Befehl nutzen: `ssh username@vorname-ssh -o "ProxyCommand openssl s_client -quiet -connect 134.2.17.196:15101 -servername vorname-ssh" -i .ssh/dockerkurs`
+    Dabei "username" durch den Usernamen am Server und "vorname" durch den eigenen Vornamen ersetzen.
     
-  - VPN testen:
-  
-    - `ping 10.10.10.1`  
-    
-    - `ping <IP-Adresse-eigener-Server>`
-    
-  - SSH-Verbindungen aufbauen:
-  
-    - `ssh user@IP-Adresse`
 
 
 
