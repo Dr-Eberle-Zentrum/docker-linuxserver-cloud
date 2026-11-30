@@ -29,9 +29,9 @@ Benötige Daten werden über das ILIAS-Portal zur Verfügung gestellt
 
 ## Software Setup
 
-### Systemsetup
+### Verbindung mit dem Server herstellen
 
-- **Zugriff über Proxmox Webconsole**:
+#### Zugriff über Proxmox Webconsole:
 
   - Zugang Uni-VPN (EduVPN): ✅
   
@@ -43,9 +43,9 @@ Benötige Daten werden über das ILIAS-Portal zur Verfügung gestellt
   
 ![bwIDM auswählen](fig/Setup_Proxmox_Login_01.png){alt='Screenshot showing the login window with bwIDM option highlighted.'}
   
-  - Universität Tübingen auswählen
+    - Universität Tübingen auswählen
   
-![Universität Tübingen als Heimatorganisation auswäheln](fig/Setup_Proxmox_Login_02.png){alt='Screenshot showing the bwIDM-Interface with University Tübingen selected as "Heimatorganisation".'}
+![Universität Tübingen als Heimatorganisation auswählen](fig/Setup_Proxmox_Login_02.png){alt='Screenshot showing the bwIDM-Interface with University Tübingen selected as "Heimatorganisation".'}
   
   - Login mit zentralem Uni-Tübingen-Account
   
@@ -55,7 +55,7 @@ Benötige Daten werden über das ILIAS-Portal zur Verfügung gestellt
 
   + Wählen Sie den Reiter "console" im vertikalen Menü
 
-- **Nach der Installation des Betriebssystems**: Zugriff per SSH:
+#### Nach der Installation des Betriebssystems: Zugriff per SSH:
 
   - Standardweg:
 
