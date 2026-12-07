@@ -217,16 +217,13 @@ Um nun das Zertifikat zu erhalten, muss im Certbot-Container ein Befehl abgesetz
 
 1. HTTP-Challenge
 Dazu wird der `docker compose run`-Befehl genutzt: `sudo docker compose run --rm certbot certonly --webroot --webroot-path /var/www/certbot -d <server.ddns-provider.de> --dry-run` (eigenen Domainnamen nutzen). Hierbei wird die Zertifikatsausstellung simuliert. Verläuft der Prozess erfolgreich (Rückmeldung `The dry run was successful.`), wird der Parameter `--dry-run` weggelassen, um die Ausstellung auszuführen.
-
 Wurde das Zertifikat erhalten, kann es später mit folgendem Befehle erneuert werden: `docker compose run --rm certbot renew`
 
 2. DNS-01-Challenge:
-
 Dazu wird zunächst folgender Befehl ausgeführt: `sudo docker compose run --rm certbot certonly --manual --preferred-challenges dns --debug-challenges -d eberle1.ddnss.de`
-
 Certbot generiert nun einen Token, welcher im DNS-Server des Domainproviders (hier der DDNS-Provider) hinterlegt werden muss. Einige professionelle Domainprovider bieten hierfür auch Automatisierungsmöglichkeiten über APIs. Im Falle von DDNSS.de muss der Hostname wie folgt bearbeitet werden: ACME-DNS aktivieren, TXT-Record mit dem von Certbot erstellten Token füllen.
 
-![Fehlgeschlagene HTTPS-Verbindung im Browser mit Sicherheitswarnung: die Verbindung schläg fehl, da die aufgerufne Adresse (134.2.5.1) nicht der Adresse im Zertifikat entspricht (ersichtlich nach Klick auf den Erweitert-Button)](08-ddnss-dns-challenge.png){alt=Screenshot von ddnss.de mit den notwendigen Einstellungen für die acme-challenge}
+![DNS-Einstellungen für DNS-01-Challenge bei DDNSS.de](08-ddnss-dns-challenge.png){alt=Screenshot von ddnss.de mit den notwendigen Einstellungen für die acme-challenge}
 
 #### Webserver von HTTP auf HTTPS umstellen
 
