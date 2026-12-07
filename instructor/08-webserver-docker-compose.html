@@ -763,7 +763,7 @@ einzelnen Parameter?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Im Unterschied zum ersten einfachen Beispiel, ist in diesem Projekt
 der certbot-Container als zweiter Dienst hinzugekommen. Außerdem hat der
@@ -777,25 +777,25 @@ zugreifen müssen.</p>
 <p>Um nun das Zertifikat zu erhalten, muss im Certbot-Container ein
 Befehl abgesetzt werden. Grundlegend bietet certbot unterschiedliche
 Möglichkeiten, um das Zertifikat zu erhalten.</p>
-<ol style="list-style-type: decimal"><li>HTTP-Challenge Dazu wird der <code>docker compose run</code>-Befehl
-genutzt:
+<ol style="list-style-type: decimal"><li><p>HTTP-Challenge Dazu wird der
+<code>docker compose run</code>-Befehl genutzt:
 <code>sudo docker compose run --rm certbot certonly --webroot --webroot-path /var/www/certbot -d &lt;server.ddns-provider.de&gt; --dry-run</code>
 (eigenen Domainnamen nutzen). Hierbei wird die Zertifikatsausstellung
 simuliert. Verläuft der Prozess erfolgreich (Rückmeldung
 <code>The dry run was successful.</code>), wird der Parameter
-<code>--dry-run</code> weggelassen, um die Ausstellung auszuführen.</li>
-</ol><p>Wurde das Zertifikat erhalten, kann es später mit folgendem Befehle
-erneuert werden: <code>docker compose run --rm certbot renew</code></p>
-<ol start="2" style="list-style-type: decimal"><li>DNS-01-Challenge:</li>
-</ol><p>Dazu wird zunächst folgender Befehl ausgeführt:
-<code>sudo docker compose run --rm certbot certonly --manual --preferred-challenges dns --debug-challenges -d eberle1.ddnss.de</code></p>
-<p>Certbot generiert nun einen Token, welcher im DNS-Server des
+<code>--dry-run</code> weggelassen, um die Ausstellung auszuführen.
+Wurde das Zertifikat erhalten, kann es später mit folgendem Befehle
+erneuert werden:
+<code>docker compose run --rm certbot renew</code></p></li>
+<li><p>DNS-01-Challenge: Dazu wird zunächst folgender Befehl ausgeführt:
+<code>sudo docker compose run --rm certbot certonly --manual --preferred-challenges dns --debug-challenges -d eberle1.ddnss.de</code>
+Certbot generiert nun einen Token, welcher im DNS-Server des
 Domainproviders (hier der DDNS-Provider) hinterlegt werden muss. Einige
 professionelle Domainprovider bieten hierfür auch
 Automatisierungsmöglichkeiten über APIs. Im Falle von DDNSS.de muss der
 Hostname wie folgt bearbeitet werden: ACME-DNS aktivieren, TXT-Record
-mit dem von Certbot erstellten Token füllen.</p>
-<p><img src="../08-ddnss-dns-challenge.png" alt="Fehlgeschlagene HTTPS-Verbindung im Browser mit Sicherheitswarnung: die Verbindung schläg fehl, da die aufgerufne Adresse (134.2.5.1) nicht der Adresse im Zertifikat entspricht (ersichtlich nach Klick auf den Erweitert-Button)" class="figure">{alt=Screenshot
+mit dem von Certbot erstellten Token füllen.</p></li>
+</ol><p><img src="../08-ddnss-dns-challenge.png" alt="DNS-Einstellungen für DNS-01-Challenge bei DDNSS.de" class="figure">{alt=Screenshot
 von ddnss.de mit den notwendigen Einstellungen für die
 acme-challenge}</p>
 </div>
