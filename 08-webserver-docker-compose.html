@@ -392,7 +392,7 @@
       </div>
       <hr></nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Webserver mit Docker Compose</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/Dr-Eberle-Zentrum/docker-linuxserver-cloud/edit/main/episodes/08-webserver-docker-compose.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -773,15 +773,29 @@ zugreifen müssen.</p>
 </div>
 </div>
 <p>Um nun das Zertifikat zu erhalten, muss im Certbot-Container ein
-Befehl abgesetzt werden. Dazu wird der
-<code>docker compose run</code>-Befehl genutzt:
+Befehl abgesetzt werden. Grundlegend bietet certbot unterschiedliche
+Möglichkeiten, um das Zertifikat zu erhalten.</p>
+<ol style="list-style-type: decimal"><li>HTTP-Challenge Dazu wird der <code>docker compose run</code>-Befehl
+genutzt:
 <code>sudo docker compose run --rm certbot certonly --webroot --webroot-path /var/www/certbot -d &lt;server.ddns-provider.de&gt; --dry-run</code>
 (eigenen Domainnamen nutzen). Hierbei wird die Zertifikatsausstellung
 simuliert. Verläuft der Prozess erfolgreich (Rückmeldung
 <code>The dry run was successful.</code>), wird der Parameter
-<code>--dry-run</code> weggelassen, um die Ausstellung auszuführen.</p>
-<p>Wurde das Zertifikat erhalten, kann es später mit folgendem Befehle
+<code>--dry-run</code> weggelassen, um die Ausstellung auszuführen.</li>
+</ol><p>Wurde das Zertifikat erhalten, kann es später mit folgendem Befehle
 erneuert werden: <code>docker compose run --rm certbot renew</code></p>
+<ol start="2" style="list-style-type: decimal"><li>DNS-01-Challenge:</li>
+</ol><p>Dazu wird zunächst folgender Befehl ausgeführt:
+<code>sudo docker compose run --rm certbot certonly --manual --preferred-challenges dns --debug-challenges -d eberle1.ddnss.de</code></p>
+<p>Certbot generiert nun einen Token, welcher im DNS-Server des
+Domainproviders (hier der DDNS-Provider) hinterlegt werden muss. Einige
+professionelle Domainprovider bieten hierfür auch
+Automatisierungsmöglichkeiten über APIs. Im Falle von DDNSS.de muss der
+Hostname wie folgt bearbeitet werden: ACME-DNS aktivieren, TXT-Record
+mit dem von Certbot erstellten Token füllen.</p>
+<p><img src="08-ddnss-dns-challenge.png" alt="Fehlgeschlagene HTTPS-Verbindung im Browser mit Sicherheitswarnung: die Verbindung schläg fehl, da die aufgerufne Adresse (134.2.5.1) nicht der Adresse im Zertifikat entspricht (ersichtlich nach Klick auf den Erweitert-Button)" class="figure">{alt=Screenshot
+von ddnss.de mit den notwendigen Einstellungen für die
+acme-challenge}</p>
 </div>
 <div class="section level4">
 <h4 id="webserver-von-http-auf-https-umstellen">Webserver von HTTP auf HTTPS umstellen<a class="anchor" aria-label="anchor" href="#webserver-von-http-auf-https-umstellen"></a></h4>
@@ -949,8 +963,8 @@ any links that you are not going to use.
   "url": "https://Dr-Eberle-Zentrum.github.io/docker-linuxserver-cloud/08-webserver-docker-compose.html",
   "identifier": "https://Dr-Eberle-Zentrum.github.io/docker-linuxserver-cloud/08-webserver-docker-compose.html",
   "dateCreated": "2025-08-18",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-07",
+  "datePublished": "2026-12-07"
 }
 
   </script><script>
